@@ -37,4 +37,13 @@ Content-Type: application/json
   "important": false
 }
 
+### Servir un documento publico
+GET http://localhost:3000/docs/manual-usuario.pdf
+
+
 ###
+GET http://localhost:3000/docs/guia.jpg
+
+
+###
+GET http://localhost:3000/docs/clase

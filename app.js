@@ -23,6 +23,20 @@ app.use('/', homeRoutes);
 app.use('/api/notes', notesRoutes);
 
 
+
+// Servir documento desde Express
+app.get('/docs/clase', (req, res) => {
+  const autorizado = true
+
+  if(!autorizado) {
+    return res.status(403).send('no autorizado')
+  }
+
+
+  res.sendFile('manual-clase.pdf', { root: 'docs' });
+});
+
+
 // Levantar servidor
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

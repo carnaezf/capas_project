@@ -3,6 +3,7 @@ import express from 'express';
 // Importamos rutas (YA NO controllers)
 import homeRoutes from './routes/home.routes.js';
 import notesRoutes from './routes/notes.routes.js';
+import docsRoutes from './routes/docs.routes.js'
 
 const app = express();
 const PORT = 3000;
@@ -25,16 +26,7 @@ app.use('/api/notes', notesRoutes);
 
 
 // Servir documento desde Express
-app.get('/docs/clase', (req, res) => {
-  const autorizado = true
-
-  if(!autorizado) {
-    return res.status(403).send('no autorizado')
-  }
-
-
-  res.sendFile('manual-clase.pdf', { root: 'docs' });
-});
+app.get('/docs', docsRoutes)
 
 
 // Levantar servidor
